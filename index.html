@@ -1,0 +1,872 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lịch sử 10 | Bức tường Berlin 1989</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #101619;
+  --panel: #192326;
+  --gold: #e8b967;
+  --white: #f4f0e8;
+  --muted: #aeb9b7;
+  --red: #bc5147;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'Be Vietnam Pro', sans-serif;
+  overflow: hidden;
+}
+
+button { font-family: inherit; }
+
+#presentation {
+  height: 100dvh;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 85% 10%, #263536 0, transparent 35%),
+    var(--bg);
+}
+
+.topbar {
+  height: 65px;
+  padding: 0 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #ffffff18;
+  position: absolute;
+  top: 0;
+  width: 100%;
+  z-index: 10;
+  background: #101619d9;
+  backdrop-filter: blur(15px);
+}
+
+.brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.brand-icon {
+  color: var(--gold);
+  font-size: 23px;
+}
+
+.top-info {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.slides {
+  height: 100%;
+  width: 100%;
+  position: relative;
+}
+
+.slide {
+  position: absolute;
+  inset: 65px 0 90px;
+  padding: 35px 8% 25px;
+  display: flex;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(45px);
+  transition: opacity .55s ease, transform .55s ease, visibility .55s;
+  overflow-y: auto;
+}
+
+.slide.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+  z-index: 2;
+}
+
+.content {
+  width: 100%;
+  max-width: 1250px;
+  margin: auto;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+}
+
+h1 {
+  font-size: clamp(42px, 6.5vw, 88px);
+  line-height: 1.08;
+  margin-bottom: 25px;
+}
+
+h2 {
+  font-size: clamp(32px, 4vw, 54px);
+  line-height: 1.15;
+  margin-bottom: 22px;
+}
+
+h3 {
+  font-size: 20px;
+  margin-bottom: 12px;
+  color: var(--gold);
+}
+
+p {
+  color: #d0d8d5;
+  font-size: clamp(14px, 1.25vw, 17px);
+  line-height: 1.9;
+}
+
+.gold { color: var(--gold); }
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  gap: 45px;
+  align-items: center;
+}
+
+.hero-img {
+  width: 100%;
+  height: min(65vh, 510px);
+  object-fit: cover;
+  border-radius: 5px;
+  filter: saturate(.75);
+  box-shadow: 20px 20px 0 #e8b96720;
+}
+
+.hero-title {
+  font-size: clamp(45px, 6.5vw, 83px);
+}
+
+.subtitle {
+  color: var(--gold);
+  font-size: 15px;
+  letter-spacing: 3px;
+  margin-bottom: 22px;
+  font-weight: 700;
+}
+
+.tag {
+  display: inline-block;
+  border: 1px solid #e8b96777;
+  color: var(--gold);
+  padding: 9px 15px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin-top: 25px;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  align-items: center;
+}
+
+.photo {
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+  border-radius: 4px;
+  filter: saturate(.8);
+  transition: .4s;
+}
+
+.photo:hover {
+  filter: saturate(1);
+  transform: scale(1.015);
+}
+
+.caption {
+  font-size: 11px;
+  color: #9daaa6;
+  margin-top: 9px;
+  line-height: 1.6;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+  margin-top: 25px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid #ffffff13;
+  padding: 24px;
+  border-top: 3px solid var(--gold);
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  background: #243033;
+}
+
+.card .number {
+  color: var(--gold);
+  font-family: 'Playfair Display', serif;
+  font-size: 35px;
+  margin-bottom: 12px;
+}
+
+.card p { font-size: 13px; }
+
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-top: 35px;
+  position: relative;
+}
+
+.time-item {
+  border-top: 2px solid var(--gold);
+  padding-top: 20px;
+  position: relative;
+}
+
+.time-item::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  background: var(--gold);
+  border-radius: 50%;
+}
+
+.time-item strong {
+  color: var(--gold);
+  font-size: 21px;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.time-item p { font-size: 13px; }
+
+.quote {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(25px, 3.5vw, 43px);
+  line-height: 1.5;
+  color: var(--white);
+  border-left: 4px solid var(--gold);
+  padding: 10px 0 10px 30px;
+  margin: 25px 0;
+}
+
+.big-number {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(65px, 9vw, 115px);
+  color: var(--gold);
+  line-height: 1;
+  margin: 15px 0;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1fr;
+  gap: 13px;
+  margin-top: 20px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.source-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.source-list a {
+  color: var(--gold);
+  text-decoration: none;
+  font-size: 14px;
+  padding: 12px 15px;
+  border: 1px solid #ffffff20;
+  display: block;
+  transition: .2s;
+  overflow-wrap: anywhere;
+}
+
+.source-list a:hover {
+  background: #e8b96718;
+}
+
+.footer {
+  position: absolute;
+  bottom: 0;
+  height: 85px;
+  width: 100%;
+  padding: 0 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #101619;
+  border-top: 1px solid #ffffff18;
+  z-index: 10;
+}
+
+.progress-area {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex: 1;
+  max-width: 380px;
+}
+
+.progress-track {
+  height: 3px;
+  background: #ffffff25;
+  flex: 1;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0;
+  background: var(--gold);
+  transition: width .4s;
+}
+
+.slide-counter {
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-btn {
+  background: transparent;
+  color: var(--white);
+  border: 1px solid #ffffff40;
+  width: 43px;
+  height: 43px;
+  cursor: pointer;
+  border-radius: 50%;
+  font-size: 18px;
+  transition: .2s;
+}
+
+.nav-btn:hover {
+  background: var(--gold);
+  color: var(--bg);
+  border-color: var(--gold);
+}
+
+.nav-btn:disabled {
+  opacity: .25;
+  cursor: not-allowed;
+}
+
+.next-btn {
+  background: var(--gold);
+  color: var(--bg);
+  border-color: var(--gold);
+}
+
+.dots {
+  display: flex;
+  gap: 6px;
+  margin: 0 20px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border: none;
+  border-radius: 50%;
+  background: #ffffff40;
+  cursor: pointer;
+}
+
+.dot.active { background: var(--gold); }
+
+.hint {
+  position: absolute;
+  right: 5%;
+  top: 85px;
+  color: #ffffff66;
+  font-size: 10px;
+  letter-spacing: 1px;
+  z-index: 3;
+}
+
+.reveal {
+  animation: reveal .8s both;
+}
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width: 750px) {
+  .topbar { height: 55px; }
+  .top-info { display: none; }
+  .slide { inset: 55px 0 78px; padding: 30px 6%; }
+  .hero, .two-col { grid-template-columns: 1fr; gap: 22px; }
+  .hero-img { height: 230px; }
+  .photo { height: 230px; }
+  .cards { grid-template-columns: 1fr; gap: 10px; }
+  .card { padding: 17px; }
+  .timeline { grid-template-columns: 1fr 1fr; gap: 25px 15px; }
+  .gallery { grid-template-columns: 1fr 1fr; }
+  .gallery img { height: 140px; }
+  .gallery img:first-child { grid-column: span 2; }
+  .footer { height: 75px; padding: 0 4%; }
+  .dots { display: none; }
+  .hint { display: none; }
+  .progress-area { max-width: 160px; }
+  .brand { font-size: 10px; }
+  .nav-btn { width: 38px; height: 38px; }
+}
+
+@media(max-height: 650px) and (min-width: 751px) {
+  .slide { padding-top: 15px; padding-bottom: 10px; }
+  .photo { height: 240px; }
+  .hero-img { height: 340px; }
+  .card { padding: 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="presentation">
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-icon">✦</span>
+    <span>HISTORY ARCHIVE</span>
+  </div>
+  <div class="top-info">LỊCH SỬ THẾ GIỚI · LỚP 10</div>
+</header>
+
+<main class="slides">
+
+<!-- SLIDE 1 -->
+<section class="slide active">
+<div class="content hero">
+  <div class="reveal">
+    <div class="eyebrow">HỒ SƠ LỊCH SỬ · 1989</div>
+    <div class="subtitle">MỘT BIỂU TƯỢNG CỦA CHIẾN TRANH LẠNH</div>
+    <h1 class="hero-title">BỨC TƯỜNG<br><span class="gold">BERLIN</span></h1>
+    <p>Sự sụp đổ của bức tường Berlin – bước ngoặt lịch sử đánh dấu sự thay đổi sâu sắc của châu Âu cuối thế kỉ XX.</p>
+    <div class="tag">09 THÁNG 11 · 1989</div>
+  </div>
+  <div class="reveal">
+    <img class="hero-img"
+      src="https://commons.wikimedia.org/wiki/Special:FilePath/Berlin%201989%2C%20Fall%20der%20Mauer%2C%20Chute%20du%20mur.jpg"
+      alt="Người dân bên bức tường Berlin năm 1989">
+    <div class="caption">Tư liệu ảnh: Berlin Wall, 1989 – Wikimedia Commons.</div>
+  </div>
+</div>
+</section>
+
+<!-- SLIDE 2 -->
+<section class="slide">
+<div class="content">
+  <div class="eyebrow">01 · BỐI CẢNH LỊCH SỬ</div>
+  <h2>Một thành phố bị <span class="gold">chia đôi</span></h2>
+  <div class="two-col">
+    <div>
+      <p>Sau Chiến tranh thế giới thứ hai, nước Đức bị chia thành các khu vực chiếm đóng của các cường quốc Đồng minh.</p>
+      <br>
+      <p>Năm 1949, hai nhà nước được thành lập: Cộng hòa Liên bang Đức (Tây Đức) và Cộng hòa Dân chủ Đức (Đông Đức).</p>
+      <br>
+      <p>Berlin cũng bị chia thành Đông Berlin và Tây Berlin, trở thành một trong những điểm nóng tiêu biểu của Chiến tranh lạnh.</p>
+    </div>
+    <div>
+      <img class="photo"
+        src="https://commons.wikimedia.org/wiki/Special:FilePath/Aerial%20view%20of%20the%20Berlin%20Wall.jpg"
+        alt="Ảnh trên không bức tường Berlin">
+      <div class="caption">Bức tường và khu vực biên giới chia cắt Berlin.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SLIDE 3 -->
+<section class="slide">
+<div class="content">
+  <div class="eyebrow">02 · SỰ RA ĐỜI CỦA BỨC TƯỜNG</div>
+  <h2>Ngày 13/8/1961 – <span class="gold">Bức tường được dựng lên</span></h2>
+  <div class="two-col">
+    <div>
+      <img class="photo"
+        src="https://commons.wikimedia.org/wiki/Special:FilePath/Berlin%20Wall%20April%201989%2001.JPG"
+        alt="Bức tường Berlin">
+      <div class="caption">Hình ảnh bức tường Berlin trong thời kỳ tồn tại.</div>
+    </div>
+    <div>
+      <p>Chính quyền Đông Đức bắt đầu phong tỏa biên giới giữa Đông và Tây Berlin vào ngày 13/8/1961.</p>
+      <br>
+      <p>Hệ thống biên giới dần được xây dựng thành hàng rào kiên cố, với tường bê tông, hàng rào và các công trình kiểm soát.</p>
+      <br>
+      <div class="big-number">28+</div>
+      <p>Năm tồn tại của bức tường, từ 1961 đến 1989.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SLIDE 4 -->
+<section class="slide">
+<div class="content">
+  <div class="eyebrow">03 · NGUYÊN NHÂN</div>
+  <h2>Vì sao bức tường <span class="gold">sụp đổ?</span></h2>
+  <div class="cards">
+    <div class="card">
+      <div class="number">01</div>
+      <h3>Khủng hoảng Đông Âu</h3>
+      <p>Kinh tế và xã hội Đông Đức gặp nhiều khó khăn. Người dân ngày càng yêu cầu cải cách và quyền tự do đi lại.</p>
+    </div>
+    <div class="card">
+      <div class="number">02</div>
+      <h3>Làn sóng biểu tình</h3>
+      <p>Nhiều cuộc biểu tình hòa bình diễn ra tại Leipzig, Berlin và các thành phố khác, gây sức ép lớn lên chính quyền.</p>
+    </div>
+    <div class="card">
+      <div class="number">03</div>
+      <h3>Biến chuyển quốc tế</h3>
+      <p>Cải cách ở Liên Xô và những thay đổi chính trị tại Đông Âu làm suy yếu trật tự đối đầu thời Chiến tranh lạnh.</p>
+    </div>
+  </div>
+  <br>
+  <p class="caption">Các nguyên nhân có mối liên hệ với nhau, tạo nên điều kiện dẫn tới sự kiện tháng 11/1989.</p>
+</div>
+</section>
+
+<!-- SLIDE 5 -->
+<section class="slide">
+<div class="content">
+  <div class="eyebrow">04 · DIỄN BIẾN CHÍNH</div>
+  <h2>Những bước ngoặt của năm <span class="gold">1989</span></h2>
+  <div class="timeline">
+    <div class="time-item">
+      <strong>Tháng 5</strong>
+      <p>Hungary bắt đầu tháo dỡ hàng rào biên giới với Áo.</p>
+    </div>
+    <div class="time-item">
+      <strong>Tháng 9</strong>
+      <p>Hungary mở biên giới, nhiều người Đông Đức tìm đường sang phương Tây.</p>
+    </div>
+    <div class="time-item">
+      <strong>Tháng 10</strong>
+      <p>Biểu tình đòi cải cách tiếp tục diễn ra tại nhiều thành phố Đông Đức.</p>
+    </div>
+    <div class="time-item">
+      <strong>09/11</strong>
+      <p>Thông báo quy định đi lại mới dẫn tới việc các cửa khẩu Berlin mở cửa.</p>
+    </div>
+  </div>
+  <br><br>
+  <div class="two-col">
+    <div>
+      <p>Những biến động trong năm 1989 cho thấy làn sóng thay đổi chính trị đang diễn ra mạnh mẽ tại Đông Âu.</p>
+    </div>
+    <img class="photo"
+      src="https://commons.wikimedia.org/wiki/Special:FilePath/1989-11-11%20West-Berlin%20Moabit%20Lehrter%20Stadtbahnhof.jpg"
+      alt="Berlin năm 1989">
+  </div>
+</div>
+</section>
+
+<!-- SLIDE 6 -->
+<section class="slide">
+<div class="content">
+  <div class="eyebrow">05 · ĐÊM LỊCH SỬ</div>
+  <h2>Ngày 9/11/1989 – <span class="gold">Cánh cửa mở ra</span></h2>
+  <div class="two-col">
+    <div>
+      <p>Tại cuộc họp báo ngày 9/11, Günter Schabowski, người phát ngôn của chính quyền Đông Đức, thông báo quy định đi lại mới.</p>
+      <br>
+      <p>Khi được hỏi thời điểm có hiệu lực, ông trả lời rằng quy định có hiệu lực ngay lập tức. Thông tin này được truyền đi rộng rãi.</p>
+      <br>
+      <p>Người dân tập trung tại các cửa khẩu. Trước sức ép của đám đông, lực lượng biên phòng cuối cùng đã mở các điểm kiểm soát.</p>
+      <div class="quote">“Bức tường không còn là ranh giới ngăn cách con người.”</div>
+      <p class="caption">Câu diễn đạt khái quát ý nghĩa lịch sử, không phải trích dẫn nhân vật.</p>
+    </div>
+    <div>
+      <img class="photo"
+        src="https://commons.wikimedia.org/wiki/Special:FilePath/Berlin%201989%2C%20Fall%20der%20Mauer%2C%20Chute%20du%20mur2.jpg"
+        alt="Người dân ăn mừng bức tường Berlin mở cửa">
+      <div class="caption">Người dân tập trung tại bức tường Berlin vào tháng 11/1989.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SLIDE 7 -->
+<section class="slide">
+<div class="content">
+  <div class="eyebrow">06 · HÌNH ẢNH TƯ LIỆU</div>
+  <h2>Khoảnh khắc <span class="gold">lịch sử</span></h2>
+  <p>Người dân Đông và Tây Berlin gặp gỡ, ăn mừng và cùng chứng kiến sự thay đổi của thành phố sau nhiều thập kỉ chia cắt.</p>
+  <div class="gallery">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Berlin%20Wall%20%286038325359%29.jpg" alt="Tường Berlin">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Berlin%20Wall%20%286038870614%29.jpg" alt="Bức tường Berlin">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Berlin%20Wall%20grafiti%20%286038885450%29.jpg" alt="Tranh vẽ trên tường Berlin">
+  </div>
+  <div class="caption">Ảnh tư liệu lịch sử: Wikimedia Commons. Bấm vào ảnh để xem nguồn gốc và thông tin bản quyền.</div>
+</div>
+</section>
+
+<!-- SLIDE 8 -->
+<section class="slide">
+<div class="content">
+  <div class="eyebrow">07 · KẾT QUẢ</div>
+  <h2>Chấm dứt một thời kỳ <span class="gold">chia cắt</span></h2>
+  <div class="two-col">
+    <div>
+      <div class="big-number">03.10.1990</div>
+      <h3>Ngày nước Đức thống nhất</h3>
+      <p>Sau quá trình đàm phán và chuyển đổi chính trị, Cộng hòa Dân chủ Đức gia nhập Cộng hòa Liên bang Đức vào ngày 3/10/1990.</p>
+      <br>
+      <p>Việc thống nhất nước Đức là kết quả của một quá trình lịch sử rộng lớn, không chỉ đơn thuần là hệ quả của việc mở cửa bức tường.</p>
+    </div>
+    <div>
+      <img class="photo"
+        src="https://commons.wikimedia.org/wiki/Special:FilePath/1989-11-16%20Berlin-Tiergarten%20Scheidemannstra%C3%9Fe.jpg"
+        alt="Khu vực bức tường Berlin sau khi mở cửa">
+      <div class="caption">Hình ảnh Berlin trong giai đoạn thay đổi lịch sử.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SLIDE 9 -->
+<section class="slide">
+<div class="content">
+  <div class="eyebrow">08 · Ý NGHĨA LỊCH SỬ</div>
+  <h2>Di sản của sự kiện <span class="gold">1989</span></h2>
+  <div class="cards">
+    <div class="card">
+      <div class="number">01</div>
+      <h3>Đối với nước Đức</h3>
+      <p>Mở đường cho quá trình thống nhất đất nước, chấm dứt tình trạng chia cắt kéo dài nhiều thập kỉ.</p>
+    </div>
+    <div class="card">
+      <div class="number">02</div>
+      <h3>Đối với châu Âu</h3>
+      <p>Trở thành biểu tượng cho sự tan rã của trật tự đối đầu Đông – Tây tại châu Âu.</p>
+    </div>
+    <div class="card">
+      <div class="number">03</div>
+      <h3>Đối với thế giới</h3>
+      <p>Góp phần đánh dấu sự kết thúc của Chiến tranh lạnh và mở ra một giai đoạn quan hệ quốc tế mới.</p>
+    </div>
+  </div>
+  <br>
+  <div class="quote">“Một bức tường có thể chia cắt thành phố, nhưng không thể ngăn cản mãi khát vọng tự do và đoàn tụ.”</div>
+  <p class="caption">Thông điệp tổng kết của bài thuyết trình.</p>
+</div>
+</section>
+
+<!-- SLIDE 10 -->
+<section class="slide">
+<div class="content hero">
+  <div>
+    <div class="eyebrow">KẾT THÚC · HISTORY ARCHIVE</div>
+    <h1>THANK<br><span class="gold">YOU.</span></h1>
+    <p>Cảm ơn thầy cô và các bạn đã lắng nghe!</p>
+    <br>
+    <p class="gold">LỊCH SỬ KHÔNG CHỈ LÀ QUÁ KHỨ, MÀ CÒN LÀ BÀI HỌC CHO TƯƠNG LAI.</p>
+  </div>
+  <img class="hero-img"
+    src="https://commons.wikimedia.org/wiki/Special:FilePath/Berlin%201989%2C%20Fall%20der%20Mauer%2C%20Chute%20du%20mur.jpg"
+    alt="Bức tường Berlin năm 1989">
+</div>
+</section>
+
+<!-- SLIDE 11 -->
+<section class="slide">
+<div class="content">
+  <div class="eyebrow">NGUỒN TƯ LIỆU · THAM KHẢO</div>
+  <h2>Cơ sở <span class="gold">xác thực</span></h2>
+  <p>Nội dung được tổng hợp từ các nguồn lịch sử và tư liệu ảnh. Một số ảnh trên trang là ảnh lưu trữ, giấy phép sử dụng tùy từng tệp.</p>
+  <div class="source-list">
+    <a href="https://www.berlin.de/en/history/8482274-8619314-opening-and-fall-of-the-berlin-wall.en.html" target="_blank">01. Berlin.de – Opening and fall of the Berlin Wall</a>
+    <a href="https://www.visitberlin.de/en/berlin-wall" target="_blank">02. Visit Berlin – Berlin Wall</a>
+    <a href="https://history.state.gov/milestones/1989-1992/fall-of-communism" target="_blank">03. U.S. Department of State – Fall of Communism in Eastern Europe, 1989</a>
+    <a href="https://www.bpb.de/" target="_blank">04. Bundeszentrale für politische Bildung – Cơ quan giáo dục chính trị Liên bang Đức</a>
+    <a href="https://commons.wikimedia.org/wiki/Category:Berlin_Wall_in_1989" target="_blank">05. Wikimedia Commons – Ảnh tư liệu Berlin Wall in 1989</a>
+  </div>
+  <br>
+  <p class="caption">Lưu ý: Wikimedia Commons có nhiều giấy phép khác nhau. Nếu sử dụng ảnh trong sản phẩm công khai, hãy kiểm tra giấy phép và yêu cầu ghi công của từng tệp.</p>
+</div>
+</section>
+
+</main>
+
+<div class="hint">DÙNG ← → ĐỂ DI CHUYỂN</div>
+
+<footer class="footer">
+  <div class="progress-area">
+    <div class="slide-counter"><span id="current">01</span> / <span id="total">11</span></div>
+    <div class="progress-track">
+      <div class="progress-bar" id="progress"></div>
+    </div>
+  </div>
+
+  <div class="dots" id="dots"></div>
+
+  <div class="controls">
+    <button class="nav-btn" id="prev" aria-label="Slide trước">←</button>
+    <button class="nav-btn next-btn" id="next" aria-label="Slide tiếp theo">→</button>
+  </div>
+</footer>
+
+</div>
+
+<script>
+const slides = [...document.querySelectorAll('.slide')];
+const current = document.getElementById('current');
+const total = document.getElementById('total');
+const progress = document.getElementById('progress');
+const dots = document.getElementById('dots');
+const prev = document.getElementById('prev');
+const next = document.getElementById('next');
+
+let index = 0;
+
+total.textContent = String(slides.length).padStart(2, '0');
+
+// Tạo các chấm điều hướng
+slides.forEach((_, i) => {
+  const dot = document.createElement('button');
+  dot.className = 'dot';
+  dot.setAttribute('aria-label', `Đi tới slide ${i + 1}`);
+  dot.addEventListener('click', () => goTo(i));
+  dots.appendChild(dot);
+});
+
+function goTo(newIndex) {
+  if (newIndex < 0 || newIndex >= slides.length) return;
+
+  slides[index].classList.remove('active');
+  dots.children[index].classList.remove('active');
+
+  index = newIndex;
+
+  slides[index].classList.add('active');
+  dots.children[index].classList.add('active');
+
+  current.textContent = String(index + 1).padStart(2, '0');
+  progress.style.width = ((index + 1) / slides.length * 100) + '%';
+
+  prev.disabled = index === 0;
+  next.disabled = index === slides.length - 1;
+
+  // Cuộn slide về đầu khi chuyển trang
+  slides[index].scrollTop = 0;
+}
+
+function nextSlide() {
+  goTo(index + 1);
+}
+
+function prevSlide() {
+  goTo(index - 1);
+}
+
+next.addEventListener('click', nextSlide);
+prev.addEventListener('click', prevSlide);
+
+// Điều khiển bằng bàn phím
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === ' ') {
+    e.preventDefault();
+    nextSlide();
+  }
+
+  if (e.key === 'ArrowLeft') {
+    e.preventDefault();
+    prevSlide();
+  }
+
+  if (e.key === 'Home') goTo(0);
+  if (e.key === 'End') goTo(slides.length - 1);
+
+  if (e.key === 'f' || e.key === 'F') {
+    toggleFullscreen();
+  }
+});
+
+// Chế độ toàn màn hình
+function toggleFullscreen() {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen?.();
+  } else {
+    document.exitFullscreen?.();
+  }
+}
+
+// Khởi tạo
+goTo(0);
+
+// Vuốt trái/phải trên điện thoại
+let touchStart = 0;
+
+document.addEventListener('touchstart', (e) => {
+  touchStart = e.changedTouches[0].screenX;
+}, { passive: true });
+
+document.addEventListener('touchend', (e) => {
+  const touchEnd = e.changedTouches[0].screenX;
+  const distance = touchEnd - touchStart;
+
+  if (Math.abs(distance) > 70) {
+    if (distance < 0) nextSlide();
+    else prevSlide();
+  }
+}, { passive: true });
+</script>
+
+</body>
+</html>
